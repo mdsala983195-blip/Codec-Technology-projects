@@ -1,6 +1,6 @@
 # AI-Powered Customer Support Chatbot
 
-An NLP-based customer support chatbot built with Python, Flask, Scikit-Learn (TF-IDF + Cosine Similarity), and SQLite for logging user interactions.
+An NLP-based customer support chatbot built with Python, Flask, and SQLite for intent matching and logging user interactions.
 
 ## Features
 - Intent classification using TF-IDF vectorization and cosine similarity.
@@ -9,17 +9,18 @@ An NLP-based customer support chatbot built with Python, Flask, Scikit-Learn (TF
 - `/logs` endpoint to inspect recent interaction history.
 
 ## Setup & Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/<your-username>/ai-support-chatbot.git
-   cd ai-support-chatbot
-   ```
+
+1. Clone the repository and open the project folder:
+
+    git clone [https://github.com/mdsala983195-blip/Codec-Technology-projects.git](https://github.com/mdsala983195-blip/Codec-Technology-projects.git)
+    cd Codec-Technology-projects/ai-support-chatbot
+
 2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+
+    pip install -r requirements.txt
+
 3. Run the application:
-   ```bash
-   python app.py
-   ```
-4. Open `http://127.0.0.1:5000` in your browser.
+
+    python app.py
+
+4. Open `[http://127.0.0.1:5000](http://127.0.0.1:5000)` in your browser.
