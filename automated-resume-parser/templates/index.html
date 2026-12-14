@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Resume Parser</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; max-width: 960px; margin: 40px auto; padding: 0 20px; }
+        h1 { margin-bottom: 8px; }
+        .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 24px; }
+        .row { display: flex; gap: 12px; flex-wrap: wrap; }
+        input[type="file"], input[type="text"] { padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; flex: 1; }
+        button { background: #0f172a; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #334155; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; }
+    </style>
+</head>
+<body>
+    <h1>Automated Resume Parser</h1>
+    <p>Upload PDF resumes to extract candidate details and search by skill, name, or education.</p>
+
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data" class="row">
+            <input type="file" name="resume" accept=".pdf" required>
+            <button type="submit">Parse & Save Resume</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <form method="GET" class="row">
+            <input type="text" name="q" value="{{ search_query }}" placeholder="Search by skill (e.g., Python), name, or degree...">
+            <button type="submit">Search</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Skills</th>
+                    <th>Education</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in candidates %}
+                <tr>
+                    <td><strong>{{ c[1] }}</strong></td>
+                    <td>{{ c[2] }}<br><small>{{ c[3] }}</small></td>
+                    <td>{{ c[4] }}</td>
+                    <td>{{ c[5] }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4">No parsed resumes found. Upload a PDF above to begin.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

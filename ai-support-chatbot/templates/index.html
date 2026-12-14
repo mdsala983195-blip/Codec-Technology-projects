@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support Chatbot</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f4f6f8; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .chat-container { width: 420px; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; height: 550px; }
+        .chat-header { background: #1e293b; color: #fff; padding: 16px; font-weight: 600; text-align: center; }
+        .chat-box { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .msg { padding: 10px 14px; border-radius: 10px; max-width: 78%; line-height: 1.4; font-size: 14px; }
+        .user { background: #2563eb; color: #fff; align-self: flex-end; }
+        .bot { background: #e2e8f0; color: #0f172a; align-self: flex-start; }
+        .input-area { display: flex; border-top: 1px solid #e2e8f0; }
+        input { flex: 1; border: none; padding: 14px; font-size: 14px; outline: none; }
+        button { background: #2563eb; color: #fff; border: none; padding: 0 20px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">Customer Support AI Assistant</div>
+        <div class="chat-box" id="chatBox">
+            <div class="msg bot">Hi! Ask me about order tracking, refunds, or payment options.</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById("userInput");
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMessage(text, "user");
+            input.value = "";
+
+            const res = await fetch("/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await res.json();
+            appendMessage(data.response, "bot");
+        }
+
+        function appendMessage(text, sender) {
+            const box = document.getElementById("chatBox");
+            const div = document.createElement("div");
+            div.className = `msg ${sender}`;
+            div.textContent = text;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+</html>

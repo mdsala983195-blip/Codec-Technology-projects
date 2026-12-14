@@ -1,0 +1,29 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Good evening", "Is anyone there?"],
+      "responses": ["Hello! How can I assist you with your order or account today?", "Hi there! What can I help you with?"]
+    },
+    {
+      "tag": "order_status",
+      "patterns": ["Where is my order?", "Track my package", "Order status", "When will my delivery arrive?"],
+      "responses": ["You can track your order in real time under 'My Orders' using your 8-digit order ID."]
+    },
+    {
+      "tag": "refund_policy",
+      "patterns": ["How do I get a refund?", "Return policy", "I want to return an item", "Money back"],
+      "responses": ["We offer a 14-day hassle-free return window. Initiate a return from your dashboard to receive a prepaid shipping label."]
+    },
+    {
+      "tag": "payment_methods",
+      "patterns": ["What payment methods do you accept?", "Can I pay with UPI?", "Credit card payment", "Payment options"],
+      "responses": ["We accept UPI, Debit/Credit cards, Net Banking, and major digital wallets."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "Goodbye", "See you later", "Thanks, bye"],
+      "responses": ["Thank you for reaching out! Have a great day.", "Goodbye! Feel free to message anytime."]
+    }
+  ]
+}
