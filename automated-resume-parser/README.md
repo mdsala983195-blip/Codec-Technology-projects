@@ -9,17 +9,18 @@ A web application built with Python, Flask, and PDFPlumber that extracts candida
 - Built-in keyword search bar to filter candidates by skills, name, or degree.
 
 ## Setup & Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/<your-username>/automated-resume-parser.git
-   cd automated-resume-parser
-   ```
+
+1. Clone the repository and open the project folder:
+
+    git clone https://github.com/mdsala983195-blip/Codec-Technology-projects.git
+    cd Codec-Technology-projects/automated-resume-parser
+
 2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+
+    pip install -r requirements.txt
+
 3. Run the application:
-   ```bash
-   python app.py
-   ```
+
+    python app.py
+
 4. Open `http://127.0.0.1:5000` in your browser.
